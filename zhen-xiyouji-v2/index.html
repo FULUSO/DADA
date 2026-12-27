@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>真●西遊記 II｜暗黑視差電影檔案館</title>
+<meta name="description" content="打破影視印象，回到原著：五位取經者的暗黑電影美學檔案，滑鼠與捲動多層視差。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="真●西遊記 II｜暗黑視差電影檔案館" />
+<meta property="og:description" content="不到 130 公分的孫悟空、身長丈二的沙悟淨——滑動滑鼠，走進原著的暗黑西行路。" />
+<meta property="og:url" content="https://fuluso.github.io/DADA/zhen-xiyouji-v2/" />
+<meta property="og:image" content="https://fuluso.github.io/DADA/zhen-xiyouji/images/og-cover.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@600;900&family=Cinzel:wght@600;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#07080a; --ink:#e8e2d4; --muted:#a79f8d; --gold:#c9a35c; --blood:#8e2323;
+  --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC",sans-serif; --latin:"Cinzel",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+::selection{background:var(--blood);color:#fff}
+img{user-select:none;-webkit-user-drag:none}
+/* film grain + vignette */
+.grain{position:fixed;inset:-60px;z-index:60;pointer-events:none;opacity:.14;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  animation:grain .45s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-22px,14px)}50%{transform:translate(16px,-20px)}75%{transform:translate(-10px,-12px)}100%{transform:translate(0,0)}}
+.vignette{position:fixed;inset:0;z-index:59;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.78) 100%)}
+#embers{position:fixed;inset:0;z-index:58;pointer-events:none}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:80;background:linear-gradient(90deg,var(--blood),var(--gold))}
+header{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:space-between;align-items:center;
+  padding:16px clamp(18px,4vw,52px);background:linear-gradient(180deg,rgba(0,0,0,.72),transparent)}
+.brand{display:flex;gap:12px;align-items:center;color:var(--ink);text-decoration:none}
+.brand b{font-family:var(--serif);font-size:30px;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold)}
+.brand span{font-family:var(--serif);font-weight:900;letter-spacing:.35em}
+.brand small{display:block;font-family:var(--latin);letter-spacing:.3em;color:var(--muted);font-size:9px}
+nav{display:flex;gap:clamp(10px,2.4vw,30px)}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;letter-spacing:.2em;transition:.3s}
+nav a:hover,nav a.on{color:var(--gold)}
+@media(max-width:760px){nav{display:none}}
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:108vh;overflow:hidden;display:grid;place-items:center}
+.layer{position:absolute;will-change:transform;pointer-events:none}
+.hero-bg{inset:-7%;background:url("../zhen-xiyouji/images/hero_bg.svg") center/cover;filter:brightness(.62) saturate(.85)}
+.hero-shade{inset:0;background:linear-gradient(180deg,rgba(7,8,10,.55),transparent 34%,transparent 55%,var(--bg) 97%),
+  radial-gradient(ellipse at 50% 42%,transparent 30%,rgba(0,0,0,.55) 100%)}
+.moon{width:34vmin;height:34vmin;border-radius:50%;top:9%;right:12%}
+.moon{background:radial-gradient(circle at 42% 40%,#f6ecd4,#c9b489 58%,#8a764f);opacity:.5;filter:blur(1px);
+  box-shadow:0 0 120px 40px rgba(230,205,150,.28)}
+.hero-char{bottom:-4vh;height:88vh;filter:drop-shadow(0 30px 50px rgba(0,0,0,.85))}
+.hero-char img{height:100%}
+.hc-back-l{left:-4vw;height:76vh;opacity:.55;filter:brightness(.55) drop-shadow(0 30px 50px #000)}
+.hc-back-r{right:-5vw;height:82vh;opacity:.6;filter:brightness(.6) drop-shadow(0 30px 50px #000)}
+.hc-front{left:50%;margin-left:-19vh;height:96vh;z-index:5}
+.fog{inset:auto -20% -6% -20%;height:44vh;z-index:6;opacity:.5;filter:blur(28px);
+  background:radial-gradient(ellipse 45% 70% at 25% 70%,rgba(200,205,215,.5),transparent 70%),
+             radial-gradient(ellipse 50% 80% at 72% 80%,rgba(180,188,200,.45),transparent 70%)}
+.hero-copy{position:relative;z-index:8;text-align:center;padding:0 20px;margin-top:-16vh}
+.hero-copy .kicker{font-family:var(--latin);letter-spacing:.55em;color:var(--gold);font-size:clamp(10px,1.4vw,14px)}
+.hero-copy h1{font-family:var(--serif);font-weight:900;font-size:clamp(64px,13vw,176px);letter-spacing:.08em;line-height:1.05;
+  text-shadow:0 6px 0 rgba(0,0,0,.35),0 30px 70px rgba(0,0,0,.9)}
+.hero-copy h1 .dot{color:var(--blood)}
+.hero-copy p{margin-top:18px;color:#d8d0bd;letter-spacing:.28em;font-size:clamp(13px,1.8vw,18px);text-shadow:0 2px 18px #000}
+.hero-tags{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-tags span{border:1px solid rgba(201,163,92,.55);padding:8px 18px;font-size:12px;letter-spacing:.3em;color:var(--gold);
+  background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:9;text-align:center;
+  color:var(--muted);letter-spacing:.4em;font-size:11px}
+.scroll-hint i{display:block;font-style:normal;font-size:20px;color:var(--gold);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+/* ---------- PROLOGUE ---------- */
+.prologue{position:relative;padding:16vh clamp(20px,8vw,120px);text-align:center;overflow:hidden}
+.prologue .ghost{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-weight:900;
+  font-size:34vw;color:transparent;-webkit-text-stroke:1px rgba(201,163,92,.13);pointer-events:none}
+.prologue h2{font-family:var(--latin);letter-spacing:.5em;color:var(--gold);font-size:13px;margin-bottom:34px}
+.prologue p{position:relative;font-family:var(--serif);font-size:clamp(20px,3.4vw,36px);line-height:2;font-weight:600}
+.prologue p em{color:var(--gold);font-style:normal}
+/* ---------- CHARACTER SCENES ---------- */
+.scene{position:relative;min-height:118vh;overflow:hidden;display:flex;align-items:center;
+  padding:14vh clamp(20px,6vw,90px);isolation:isolate}
+.scene-bg{inset:-9%;background:url("../zhen-xiyouji/images/hero_bg.svg") center/cover;
+  filter:brightness(.34) saturate(.7) blur(2px)}
+.scene-tint{inset:0;background:
+  radial-gradient(ellipse 60% 70% at var(--gx,72%) 55%,var(--accent) 0%,transparent 62%),
+  linear-gradient(180deg,var(--bg) 0%,transparent 18%,transparent 80%,var(--bg) 100%)}
+.ghost-name{position:absolute;top:6%;font-family:var(--serif);font-weight:900;font-size:clamp(120px,24vw,340px);
+  line-height:1;color:transparent;-webkit-text-stroke:1px rgba(232,226,212,.16);white-space:nowrap;z-index:1}
+.scene:nth-of-type(odd) .ghost-name{right:-2%}
+.scene:nth-of-type(even) .ghost-name{left:-2%}
+.char-wrap{position:absolute;bottom:-3vh;height:104vh;z-index:3;filter:drop-shadow(0 40px 60px rgba(0,0,0,.9))}
+.char-wrap img{height:100%}
+.char-shadow{position:absolute;bottom:2vh;width:46vh;height:7vh;border-radius:50%;z-index:2;
+  background:radial-gradient(ellipse,rgba(0,0,0,.85),transparent 70%);filter:blur(10px)}
+.scene:nth-of-type(odd) .char-wrap{right:4vw}
+.scene:nth-of-type(odd) .char-shadow{right:9vw}
+.scene:nth-of-type(even) .char-wrap{left:4vw}
+.scene:nth-of-type(even) .char-shadow{left:9vw}
+.card{position:relative;z-index:6;max-width:520px;padding:clamp(24px,3.4vw,44px);
+  background:linear-gradient(160deg,rgba(16,17,20,.82),rgba(10,10,12,.62));
+  border:1px solid rgba(201,163,92,.32);backdrop-filter:blur(14px);
+  box-shadow:0 40px 90px rgba(0,0,0,.7)}
+.scene:nth-of-type(even) .card{margin-left:auto}
+.file-no{font-family:var(--latin);letter-spacing:.45em;color:var(--gold);font-size:11px}
+.card h2{font-family:var(--serif);font-weight:900;font-size:clamp(46px,6vw,76px);line-height:1.1;margin:12px 0 2px}
+.card .latin{font-family:var(--latin);letter-spacing:.5em;color:var(--muted);font-size:12px}
+.card .tag{margin:18px 0;color:var(--gold);letter-spacing:.22em;font-weight:700}
+.card p{line-height:2;color:#d9d2c0;font-weight:300}
+.truth{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.truth div{border-top:1px solid rgba(201,163,92,.35);padding-top:12px}
+.truth h3{font-size:12px;letter-spacing:.35em;color:var(--muted);margin-bottom:8px}
+.truth div:last-child h3{color:#e08a8a}
+.truth p{font-size:14px;line-height:1.8}
+.facts{list-style:none}
+.facts li{display:flex;gap:16px;padding:10px 0;border-top:1px dashed rgba(232,226,212,.16);font-size:14px}
+.facts b{color:var(--gold);letter-spacing:.2em;white-space:nowrap;font-weight:500}
+.stat{position:absolute;z-index:6;top:16vh;text-align:center;padding:16px 22px;
+  border:1px solid rgba(232,226,212,.25);background:rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+.scene:nth-of-type(odd) .stat{left:6vw}
+.scene:nth-of-type(even) .stat{right:6vw}
+.stat small{display:block;letter-spacing:.35em;color:var(--muted);font-size:10px}
+.stat strong{font-family:var(--serif);font-size:clamp(26px,3.6vw,44px);color:#fff}
+.stat span{display:block;color:var(--gold);font-size:12px;letter-spacing:.2em;margin-top:4px}
+/* floating props */
+.prop{position:absolute;z-index:4;color:var(--gold);opacity:.85;filter:drop-shadow(0 14px 24px rgba(0,0,0,.8))}
+.prop svg{display:block;overflow:visible}
+.talisman{width:52px;padding:12px 0 20px;text-align:center;background:linear-gradient(180deg,#d8b25e,#a97f33);
+  color:#3a2405;font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.5;
+  clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);box-shadow:0 18px 30px rgba(0,0,0,.7)}
+.ring{border:2px solid rgba(201,163,92,.5);border-radius:50%}
+@media(max-width:900px){
+  .char-wrap{height:72vh;opacity:.92}
+  .scene{align-items:flex-end;padding-bottom:9vh}
+  .card{max-width:100%}
+  .stat{top:11vh}
+  .hc-back-l,.hc-back-r{display:none}
+  .hc-front{margin-left:-15vh;height:78vh}
+}
+/* ---------- SCALE ---------- */
+.scale{position:relative;padding:16vh clamp(20px,6vw,90px) 12vh;overflow:hidden;text-align:center}
+.scale h2{font-family:var(--serif);font-weight:900;font-size:clamp(34px,5.4vw,64px)}
+.scale .sub{color:var(--muted);letter-spacing:.3em;margin:16px 0 8vh;font-size:13px}
+.scale-row{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,3.4vw,54px);
+  border-bottom:2px solid rgba(201,163,92,.5);padding:0 10px}
+.scale-row a{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink)}
+.scale-row img{filter:drop-shadow(0 24px 34px rgba(0,0,0,.85));transition:transform .5s}
+.scale-row a:hover img{transform:translateY(-14px) scale(1.04)}
+.scale-row .nm{position:absolute;bottom:-64px;font-family:var(--serif);font-weight:900;letter-spacing:.3em;white-space:nowrap}
+.scale-row .ht{position:absolute;top:-40px;color:var(--gold);font-family:var(--latin);letter-spacing:.15em;white-space:nowrap;font-size:13px}
+.scale-note{margin-top:110px;color:var(--muted);font-size:13px;letter-spacing:.2em}
+footer{padding:9vh 20px 12vh;text-align:center;color:var(--muted);letter-spacing:.3em;font-size:12px;line-height:2.4}
+footer b{font-family:var(--serif);color:var(--ink);font-size:20px;letter-spacing:.4em}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:75;width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--gold);background:rgba(10,10,12,.8);color:var(--gold);font-size:19px;cursor:pointer;
+  opacity:0;pointer-events:none;transition:.4s;backdrop-filter:blur(8px)}
+#toTop.show{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(56px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .grain,.scroll-hint i{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div><div class="vignette"></div>
+<canvas id="embers"></canvas><div id="progress"></div>
+<header>
+  <a class="brand" href="#top"><b>真</b><span>西遊記<small>THE TRUE JOURNEY II</small></span></a>
+  <nav id="nav">
+    <a href="#wukong">孫悟空</a><a href="#bajie">豬八戒</a><a href="#wujing">沙悟淨</a>
+    <a href="#sanzang">唐三藏</a><a href="#bailong">白龍馬</a><a href="#scale">比例尺</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="layer hero-bg" data-depth="14" data-scroll="0.12"></div>
+  <div class="layer moon" data-depth="26" data-scroll="0.2"></div>
+  <div class="layer hero-char hc-back-l" data-depth="30" data-scroll="-0.06"><img src="../zhen-xiyouji/images/bajie.svg" alt="豬八戒" /></div>
+  <div class="layer hero-char hc-back-r" data-depth="36" data-scroll="-0.08"><img src="../zhen-xiyouji/images/wujing.svg" alt="沙悟淨" /></div>
+  <div class="layer hero-shade"></div>
+  <div class="layer hero-char hc-front" data-depth="58" data-scroll="-0.16"><img src="../zhen-xiyouji/images/wukong.svg" alt="孫悟空" /></div>
+  <div class="layer fog" data-depth="80" data-scroll="-0.22"></div>
+  <div class="hero-copy layer" style="position:relative" data-depth="-22" data-scroll="0.1">
+    <div class="kicker">ORIGINAL NOVEL · DARK CINEMA ARCHIVE</div>
+    <h1>真<span class="dot">●</span>西遊記</h1>
+    <p>剝去神話濾鏡，直視原著裡毛骨悚然的真實群像</p>
+    <div class="hero-tags"><span>滑鼠多層視差</span><span>原著考據檔案</span><span>暗黑電影美學</span></div>
+  </div>
+  <div class="scroll-hint">向下步入西行古道<i>↓</i></div>
+</section>
+
+<section class="prologue">
+  <div class="ghost layer" data-depth="18" data-scroll="0.14">骨</div>
+  <h2>PROLOGUE · 原著反差序幕</h2>
+  <p class="reveal">「莫信戲文裡的慈眉善目與英挺美猴；<br />
+  真正的取經路，是由一頭<em>不滿四尺的妖猴</em>、兩尊<em>食人巨妖</em>，<br />
+  與一名背負血仇的福態苦僧，踏骨而行。」</p>
+</section>
+
+<!-- 01 WUKONG -->
+<section class="scene" id="wukong" style="--accent:rgba(142,35,35,.5);--gx:74%">
+  <div class="layer scene-bg" data-depth="12" data-scroll="0.1"></div>
+  <div class="layer scene-tint"></div>
+  <div class="ghost-name layer" data-depth="24" data-scroll="0.18">齊天大聖</div>
+  <div class="layer char-shadow" data-depth="40"></div>
+  <div class="layer char-wrap" data-depth="52" data-scroll="-0.13"><img src="../zhen-xiyouji/images/wukong.svg" alt="孫悟空去背立繪" /></div>
+  <div class="prop layer" data-depth="95" data-scroll="-0.3" style="right:38vw;top:20%">
+    <svg width="14" height="300" viewBox="0 0 14 300"><rect x="4" y="26" width="6" height="248" fill="#5a4632"/><rect x="0" y="0" width="14" height="34" fill="#c9a35c"/><rect x="0" y="266" width="14" height="34" fill="#c9a35c"/></svg>
+  </div>
+  <div class="prop talisman layer" data-depth="110" data-scroll="-0.38" style="right:8vw;top:14%">唵<br/>嘛</div>
+  <div class="prop ring layer" data-depth="70" data-scroll="-0.24" style="right:30vw;bottom:16%;width:120px;height:120px"></div>
+  <div class="stat layer" data-depth="34"><small>原著身高</small><strong>&lt; 130 cm</strong><span>原文：不滿四尺</span></div>
+  <article class="card reveal">
+    <div class="file-no">FILE 01 / 05</div><h2>孫悟空</h2><div class="latin">SUN WUKONG</div>
+    <div class="tag">短小精悍・雷公嘴・孤拐面・暗黑妖猴</div>
+    <p>徹底打破影視劇中玉樹臨風的「美猴王」想像。原著裡的孫悟空身高不滿四尺，身形瘦小卻筋骨精壯，臉頰凹陷、獠牙微露，披著破舊麻衣與虎皮裙。體型嬌小如鬼魅，揮舞萬斤鐵棒時才更具非人的壓迫感。</p>
+    <div class="truth"><div><h3>世俗印象</h3><p>身材高挑英挺、毛色金亮、機靈討喜的正派戰神。</p></div>
+    <div><h3>原著真相</h3><p>不到 130 公分的孤拐面妖猴，野性難馴、殺伐果決。</p></div></div>
+    <ul class="facts">
+      <li><b>體型特徵</b>短小精壯、尖爪利齒</li>
+      <li><b>隨身兵器</b>如意金箍棒（斑駁暗鐵金箍）</li>
+      <li><b>關鍵考據</b>五行山壓五百年，饑餐鐵丸、渴飲銅汁</li>
+    </ul>
+  </article>
+</section>
+
+<!-- 02 BAJIE -->
+<section class="scene" id="bajie" style="--accent:rgba(96,64,32,.55);--gx:26%">
+  <div class="layer scene-bg" data-depth="12" data-scroll="0.1"></div>
+  <div class="layer scene-tint"></div>
+  <div class="ghost-name layer" data-depth="24" data-scroll="0.18">天蓬元帥</div>
+  <div class="layer char-shadow" data-depth="40"></div>
+  <div class="layer char-wrap" data-depth="52" data-scroll="-0.13"><img src="../zhen-xiyouji/images/bajie.svg" alt="豬八戒去背立繪" /></div>
+  <div class="prop layer" data-depth="95" data-scroll="-0.3" style="left:40vw;top:16%">
+    <svg width="150" height="300" viewBox="0 0 150 300"><g stroke="#8a8f96" stroke-width="7" fill="none"><path d="M20 90 V20 M45 90 V8 M70 90 V0 M95 90 V8 M120 90 V20"/><path d="M12 90 H128"/></g><rect x="68" y="90" width="9" height="210" fill="#5a4632"/></svg>
+  </div>
+  <div class="prop talisman layer" data-depth="110" data-scroll="-0.38" style="left:7vw;top:18%">福<br/>陵</div>
+  <div class="prop ring layer" data-depth="70" data-scroll="-0.24" style="left:32vw;bottom:14%;width:90px;height:90px"></div>
+  <div class="stat layer" data-depth="34"><small>原著體型</small><strong>巨大胖漢</strong><span>原文：身粗肚大</span></div>
+  <article class="card reveal">
+    <div class="file-no">FILE 02 / 05</div><h2>豬八戒</h2><div class="latin">ZHU BAJIE</div>
+    <div class="tag">黑毛野豬妖・長嘴大耳・食人度日</div>
+    <p>別被憨厚搞笑的白胖豬形象騙了。原著中的豬悟能是身軀龐大、滿身黑鬃的野豬巨妖，長嘴獠牙、雙耳如扇，袒露厚實腹肌與巨肚。福陵山雲棧洞時期剛投胎便咬死母豬，長年以吃人度日。</p>
+    <div class="truth"><div><h3>世俗印象</h3><p>粉白圓滾、貪吃好色、負責搞笑的憨厚丑角。</p></div>
+    <div><h3>原著真相</h3><p>剛投胎便咬死母豬、佔山吃人的巨碩黑毛野豬精。</p></div></div>
+    <ul class="facts">
+      <li><b>體型特徵</b>身粗肚大、獠牙外翻、黑鬃覆體</li>
+      <li><b>隨身兵器</b>上寶沁金鈀（九齒釘鈀）</li>
+      <li><b>關鍵考據</b>天蓬元帥貶凡錯投豬胎，福陵山雲棧洞妖王</li>
+    </ul>
+  </article>
+</section>
+
+<!-- 03 WUJING -->
+<section class="scene" id="wujing" style="--accent:rgba(38,74,96,.6);--gx:74%">
+  <div class="layer scene-bg" data-depth="12" data-scroll="0.1"></div>
+  <div class="layer scene-tint"></div>
+  <div class="ghost-name layer" data-depth="24" data-scroll="0.18">捲簾大將</div>
+  <div class="layer char-shadow" data-depth="40"></div>
+  <div class="layer char-wrap" data-depth="52" data-scroll="-0.13"><img src="../zhen-xiyouji/images/wujing.svg" alt="沙悟淨去背立繪" /></div>
+  <div class="prop layer" data-depth="100" data-scroll="-0.34" style="right:36vw;top:22%">
+    <svg width="70" height="70" viewBox="0 0 70 70"><g fill="#ddd5c2"><ellipse cx="35" cy="30" rx="22" ry="24"/><rect x="24" y="46" width="22" height="14" rx="3"/></g><circle cx="27" cy="30" r="6" fill="#14151a"/><circle cx="43" cy="30" r="6" fill="#14151a"/><path d="M35 36 l-4 9 h8 z" fill="#14151a"/><g stroke="#14151a" stroke-width="2"><path d="M29 50 v8 M35 50 v9 M41 50 v8"/></g></svg>
+  </div>
+  <div class="prop layer" data-depth="120" data-scroll="-0.42" style="right:12vw;top:12%">
+    <svg width="46" height="46" viewBox="0 0 70 70"><g fill="#cfc6ae"><ellipse cx="35" cy="30" rx="22" ry="24"/><rect x="24" y="46" width="22" height="14" rx="3"/></g><circle cx="27" cy="30" r="6" fill="#14151a"/><circle cx="43" cy="30" r="6" fill="#14151a"/><path d="M35 36 l-4 9 h8 z" fill="#14151a"/></svg>
+  </div>
+  <div class="prop ring layer" data-depth="70" data-scroll="-0.24" style="right:28vw;bottom:18%;width:150px;height:150px"></div>
+  <div class="stat layer" data-depth="34"><small>原著身高</small><strong>&gt; 370 cm</strong><span>原文：身長丈二</span></div>
+  <article class="card reveal">
+    <div class="file-no">FILE 03 / 05</div><h2>沙悟淨</h2><div class="latin">SHA WUJING</div>
+    <div class="tag">身長丈二巨魔・靛藍皮膚・紅髮骷髏項鍊</div>
+    <p>取經團隊中體型最駭人的存在。原著描寫他「身長丈二、臂闊三停、筋骨精壯」，一頭蓬亂紅髮、青黑靛藍膚色、眼如明燈。胸前那串並非佛珠，而是九世取經人的九顆頭骨。</p>
+    <div class="truth"><div><h3>世俗印象</h3><p>沉默老實、個頭中等、只會挑行李喊大師兄的工具人。</p></div>
+    <div><h3>原著真相</h3><p>身高逼近四公尺的紅髮青膚巨魔，頸掛九顆骷髏。</p></div></div>
+    <ul class="facts">
+      <li><b>體型特徵</b>身高逾 370 cm，與悟空近三倍身高差</li>
+      <li><b>隨身兵器</b>降妖寶杖（古鐵月牙鏟／梭羅寶杖）</li>
+      <li><b>關鍵考據</b>每七日受飛劍穿胸百餘下，饑寒難忍出河食人</li>
+    </ul>
+  </article>
+</section>
+
+<!-- 04 SANZANG -->
+<section class="scene" id="sanzang" style="--accent:rgba(122,32,32,.5);--gx:26%">
+  <div class="layer scene-bg" data-depth="12" data-scroll="0.1"></div>
+  <div class="layer scene-tint"></div>
+  <div class="ghost-name layer" data-depth="24" data-scroll="0.18">金蟬轉世</div>
+  <div class="layer char-shadow" data-depth="40"></div>
+  <div class="layer char-wrap" data-depth="52" data-scroll="-0.13"><img src="../zhen-xiyouji/images/sanzang.svg" alt="唐三藏去背立繪" /></div>
+  <div class="prop layer" data-depth="95" data-scroll="-0.3" style="left:38vw;top:14%">
+    <svg width="90" height="320" viewBox="0 0 90 320"><g fill="none" stroke="#c9a35c" stroke-width="4"><circle cx="45" cy="34" r="26"/><circle cx="18" cy="52" r="11"/><circle cx="72" cy="52" r="11"/><circle cx="30" cy="66" r="9"/><circle cx="60" cy="66" r="9"/></g><rect x="42" y="60" width="6" height="260" fill="#6b5322"/></svg>
+  </div>
+  <div class="prop talisman layer" data-depth="110" data-scroll="-0.38" style="left:8vw;top:16%">緊<br/>箍</div>
+  <div class="prop ring layer" data-depth="70" data-scroll="-0.24" style="left:30vw;bottom:15%;width:100px;height:100px"></div>
+  <div class="stat layer" data-depth="34"><small>原著體態</small><strong>白面胖和尚</strong><span>偏福態圓潤</span></div>
+  <article class="card reveal">
+    <div class="file-no">FILE 04 / 05</div><h2>唐三藏</h2><div class="latin">TANG SANZANG</div>
+    <div class="tag">江流兒・血書尋母・福態苦行僧</div>
+    <p>並非纖瘦憂鬱的書生美男子，原著中數度提及他「白面胖和尚」的福態身形。身為陳光蕊遺孤「江流兒」，自幼背負殺父奪母之血海深仇，左腳少一小指為記。</p>
+    <div class="truth"><div><h3>世俗印象</h3><p>清瘦俊美、不食人間煙火的高嶺聖僧。</p></div>
+    <div><h3>原著真相</h3><p>福態圓潤的凡人僧侶，身負血仇、易驚懼亦固執慈悲。</p></div></div>
+    <ul class="facts">
+      <li><b>體型特徵</b>白面圓潤、身披暗紅錦襴袈裟</li>
+      <li><b>隨身法器</b>九環錫杖、紫金缽盂</li>
+      <li><b>關鍵考據</b>母殷溫嬌咬指血書託孤，十八歲舔癒祖母雙目</li>
+    </ul>
+  </article>
+</section>
+
+<!-- 05 BAILONG -->
+<section class="scene" id="bailong" style="--accent:rgba(70,96,120,.55);--gx:74%">
+  <div class="layer scene-bg" data-depth="12" data-scroll="0.1"></div>
+  <div class="layer scene-tint"></div>
+  <div class="ghost-name layer" data-depth="24" data-scroll="0.18">西海龍子</div>
+  <div class="layer char-shadow" data-depth="40"></div>
+  <div class="layer char-wrap" data-depth="52" data-scroll="-0.13"><img src="../zhen-xiyouji/images/bailong.svg" alt="白龍馬去背立繪" /></div>
+  <div class="prop layer" data-depth="100" data-scroll="-0.34" style="right:34vw;top:18%">
+    <svg width="130" height="130" viewBox="0 0 130 130"><g fill="none" stroke="#b9c9d6" stroke-width="3"><path d="M65 8 a57 57 0 1 1 -40 97 a44 44 0 1 0 31 -75 a32 32 0 1 1 -22 54"/></g></svg>
+  </div>
+  <div class="prop talisman layer" data-depth="110" data-scroll="-0.38" style="right:9vw;top:15%">鷹<br/>愁</div>
+  <div class="prop ring layer" data-depth="70" data-scroll="-0.24" style="right:27vw;bottom:16%;width:110px;height:110px"></div>
+  <div class="stat layer" data-depth="34"><small>原著設定</small><strong>強健白馬</strong><span>可化為真龍</span></div>
+  <article class="card reveal">
+    <div class="file-no">FILE 05 / 05</div><h2>白龍馬</h2><div class="latin">BAI LONG MA</div>
+    <div class="tag">鷹愁澗玉龍・冷月龍威・沉默護衛</div>
+    <p>西海龍王敖閏三太子，因縱火燒毀殿上明珠忤逆天條，原定斬首，經觀音救下鋸角退鱗，在鷹愁澗吞食唐僧凡馬後化作腳力。看似溫馴，實則筋骨強健、眼底暗藏冷冽龍威。</p>
+    <div class="truth"><div><h3>世俗印象</h3><p>溫順無害、僅供唐僧代步的普通白馬。</p></div>
+    <div><h3>原著真相</h3><p>背負死罪戴罪立功的龍族戰將，沉默馱負經卷與凡僧。</p></div></div>
+    <ul class="facts">
+      <li><b>體型特徵</b>強健成年戰馬、銀白長鬃、冷冽龍瞳</li>
+      <li><b>隨身裝備</b>暗紅鎏金唐式鞍轡、古卷經囊</li>
+      <li><b>關鍵考據</b>鷹愁澗吞馬歸順，功成後化為八部天龍廣力菩薩</li>
+    </ul>
+  </article>
+</section>
+
+<!-- SCALE -->
+<section class="scale" id="scale">
+  <h2 class="reveal">西遊五眾身高比例尺</h2>
+  <div class="sub">HEIGHT COMPARISON · 原著體型震撼落差</div>
+  <div class="scale-row">
+    <a href="#wukong"><span class="ht">&lt;130cm</span><img src="../zhen-xiyouji/images/wukong.svg" style="height:26vh" alt="孫悟空" /><span class="nm">孫悟空</span></a>
+    <a href="#sanzang"><span class="ht">原文未載</span><img src="../zhen-xiyouji/images/sanzang.svg" style="height:36vh" alt="唐三藏" /><span class="nm">唐三藏</span></a>
+    <a href="#bajie"><span class="ht">巨大胖漢</span><img src="../zhen-xiyouji/images/bajie.svg" style="height:44vh" alt="豬八戒" /><span class="nm">豬八戒</span></a>
+    <a href="#bailong"><span class="ht">強健白馬</span><img src="../zhen-xiyouji/images/bailong.svg" style="height:40vh" alt="白龍馬" /><span class="nm">白龍馬</span></a>
+    <a href="#wujing"><span class="ht">&gt;370cm</span><img src="../zhen-xiyouji/images/wujing.svg" style="height:62vh" alt="沙悟淨" /><span class="nm">沙悟淨</span></a>
+  </div>
+  <p class="scale-note">依據原著描述對齊相對比例 · 點擊角色跳回專屬檔案</p>
+</section>
+
+<footer>
+  <b>真●西遊記 II</b><br />
+  暗黑視差電影版 · 滑鼠與捲動多層視差 · 角色設定依據《西遊記》原著考據整理
+</footer>
+<button id="toTop" aria-label="回到頂端">▲</button>
+
+<script>
+(function(){
+  "use strict";
+  var layers=[].slice.call(document.querySelectorAll(".layer"));
+  var mx=0,my=0,tx=0,ty=0;
+  function setTarget(x,y){tx=x/window.innerWidth-.5;ty=y/window.innerHeight-.5;}
+  window.addEventListener("mousemove",function(e){setTarget(e.clientX,e.clientY);},{passive:true});
+  window.addEventListener("touchmove",function(e){if(e.touches[0])setTarget(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+  if(window.DeviceOrientationEvent){
+    window.addEventListener("deviceorientation",function(e){
+      if(e.gamma===null)return;
+      tx=Math.max(-.5,Math.min(.5,e.gamma/60));
+      ty=Math.max(-.5,Math.min(.5,(e.beta-45)/60));
+    },{passive:true});
+  }
+  var bar=document.getElementById("progress"),toTop=document.getElementById("toTop");
+  function frame(){
+    mx+=(tx-mx)*.055; my+=(ty-my)*.055;
+    var vh=window.innerHeight;
+    for(var i=0;i<layers.length;i++){
+      var el=layers[i],d=parseFloat(el.dataset.depth||0),s=parseFloat(el.dataset.scroll||0);
+      var r=el.parentElement.getBoundingClientRect();
+      var off=(r.top+r.height/2-vh/2)*s;
+      var rot=d>60?mx*4:0;
+      el.style.transform="translate3d("+(-mx*d).toFixed(1)+"px,"+(-my*d*.72+off).toFixed(1)+"px,0) rotate("+rot.toFixed(2)+"deg)";
+    }
+    var max=document.documentElement.scrollHeight-vh;
+    bar.style.width=(max>0?window.scrollY/max*100:0)+"%";
+    toTop.classList.toggle("show",window.scrollY>vh*.8);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  toTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in");});},{threshold:.18});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+  var links=[].slice.call(document.querySelectorAll("#nav a"));
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id);});
+  });},{rootMargin:"-40% 0px -55% 0px"});
+  document.querySelectorAll("section[id]").forEach(function(s){io2.observe(s);});
+  /* embers */
+  var cv=document.getElementById("embers"),ctx=cv.getContext("2d"),ps=[];
+  function resize(){cv.width=innerWidth;cv.height=innerHeight;}
+  resize();addEventListener("resize",resize);
+  for(var i=0;i<70;i++)ps.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,s:Math.random()*.00045+.00015,ph:Math.random()*6.28});
+  (function draw(t){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(function(p){
+      p.y-=p.s; if(p.y<-.02){p.y=1.02;p.x=Math.random();}
+      var x=(p.x+Math.sin(t*.0006+p.ph)*.012-mx*.02)*cv.width, y=p.y*cv.height;
+      ctx.beginPath();ctx.arc(x,y,p.r,0,6.29);
+      ctx.fillStyle="rgba(232,164,76,"+(.25+.45*Math.abs(Math.sin(t*.001+p.ph)))+")";ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })(0);
+})();
+</script>
+</body>
+</html>
